@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome">
+    <h1>Bienvenido a Alke Wallet</h1>
+    <p>Billetera digital para gestionar clientes, cuentas y transacciones.</p>
+    
+    <div class="dashboard-links">
+        <a href="{% url 'cliente_list' %}" class="btn btn-primary">👥 Clientes</a>
+        <a href="{% url 'cuenta_list' %}" class="btn btn-success">💳 Cuentas</a>
+        <a href="{% url 'transaccion_list' %}" class="btn btn-warning">💰 Transacciones</a>
+        <a href="/admin/" class="btn btn-info">⚙️ Admin</a>
+    </div>
+</div>
+{% endblock %}

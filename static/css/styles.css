@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+}
+table, th, td {
+    border: 1px solid #ccc;
+    border-collapse: collapse;
+    padding: 4px;
+}
+.welcome {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.welcome h1 {
+    color: #007bff;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.dashboard-links {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary { background: #007bff; }
+.btn-success { background: #28a745; }
+.btn-warning { background: #ffc107; color: #212529; }
+.btn-info { background: #17a2b8; }

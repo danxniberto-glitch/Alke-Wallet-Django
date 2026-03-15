@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="login-container">
+    <h1>Iniciar Sesión - Alke Wallet</h1>
+    
+    {% if form.errors %}
+        <div class="alert alert-error">
+            <p>Usuario o contraseña incorrectos. Inténtalo de nuevo.</p>
+        </div>
+    {% endif %}
+    
+    {% if next %}
+        {% if user.is_authenticated %}
+            <p>Tu cuenta no tiene acceso a esta página. Para proceder, 
+            primero haz login en otra página, luego regresa.</p>
+        {% else %}
+            <p>Inicia sesión para ver esta página.</p>
+        {% endif %}
+    {% endif %}
+    
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">Usuario:</label>
+            {{ form.username }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.password.id_for_label }}">Contraseña:</label>
+            {{ form.password }}
+        </div>
+        
+        <input type="hidden" name="next" value="{{ next }}">
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-login">Iniciar Sesión</button>
+        </div>
+    </form>
+    
+    <div class="login-links">
+        <p><a href="{% url 'cliente_list' %}">¿Sin cuenta? Ve al listado</a></p>
+        <p><a href="/admin/password_reset/">¿Olvidaste tu contraseña?</a></p>
+    </div>
+</div>
+{% endblock %}

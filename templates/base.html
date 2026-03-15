@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Alke Wallet</title>
+    
+    {% load static %}  
+    
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<nav>
+    <a href="{% url 'home' %}">🏠 Inicio</a> |
+    <a href="{% url 'cliente_list' %}">👥 Clientes</a> |
+    <a href="{% url 'cuenta_list' %}">💳 Cuentas</a> |
+    <a href="{% url 'transaccion_list' %}">💰 Transacciones</a> |
+    {% if user.is_authenticated %}
+        Hola, {{ user.username }} |
+        <a href="{% url 'logout' %}">🚪 Salir</a>
+    {% else %}
+        <a href="{% url 'login' %}">🔐 Login</a>
+    {% endif %}
+</nav>
+<hr>
+<main>
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

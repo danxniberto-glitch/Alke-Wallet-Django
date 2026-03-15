@@ -1,0 +1,26 @@
+# Entorno virtual
+venv/
+env/
+
+# Base de datos
+db.sqlite3
+*.sqlite3
+
+# Archivos Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Migraciones locales
+*/migrations/0*.py

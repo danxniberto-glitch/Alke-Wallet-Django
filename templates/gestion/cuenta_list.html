@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Cuentas</h1>
+
+<a href="{% url 'cuenta_create' %}">Nueva cuenta</a>
+
+<table>
+    <tr>
+        <th>Número</th>
+        <th>Cliente</th>
+        <th>Saldo</th>
+        <th>Moneda</th>
+        <th>Activa</th>
+        <th>Acciones</th>
+    </tr>
+    {% for cuenta in cuentas %}
+    <tr>
+        <td>{{ cuenta.numero_cuenta }}</td>
+        <td>{{ cuenta.cliente.nombre }}</td>
+        <td>{{ cuenta.saldo }}</td>
+        <td>{{ cuenta.moneda }}</td>
+        <td>{{ cuenta.activa|yesno:"Sí,No" }}</td>
+        <td>
+            <a href="{% url 'cuenta_update' cuenta.pk %}">Editar</a> |
+            <a href="{% url 'cuenta_delete' cuenta.pk %}">Eliminar</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No hay cuentas registradas.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
