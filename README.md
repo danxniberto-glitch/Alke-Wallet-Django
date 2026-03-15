@@ -156,24 +156,6 @@ python manage.py runserver
 |`/admin/`|Panel administrativo|
 |`/accounts/login/`|Autenticación|
 
-## Capturas de Pantalla 
-
-### Shell - Consultas personalizadas
-
-!\[Shell](screenshots/shell-consultas.png)
-
-### Admin Django
-
-!\[Admin](screenshots/admin-dashboard.png)
-
-### CRUD Clientes
-
-!\[Clientes](screenshots/clientes-crud.png)
-
-### Responsive Design
-
-!\[Mobile](screenshots/mobile-view.png)
-
 ## Pruebas Realizadas 
 
 |Prueba|Estado|Descripción|
